@@ -5,6 +5,11 @@
   "accounts": {
     "tiktok": "YOUR_TIKTOK_ACCOUNT_ID",
     "youtube": "YOUR_YOUTUBE_ACCOUNT_ID",
-    "instagram": "YOUR_INSTAGRAM_ACCOUNT_ID"
+    "instagram": "YOUR_INSTAGRAM_ACCOUNT_ID",
+    "facebook": "YOUR_FACEBOOK_PAGE_ID",
+    "x": "YOUR_X_TWITTER_ACCOUNT_ID",
+    "pinterest": "YOUR_PINTEREST_ACCOUNT_ID",
+    "linkedin": "YOUR_LINKEDIN_ACCOUNT_ID",
+    "threads": "YOUR_THREADS_ACCOUNT_ID"
   }
 }

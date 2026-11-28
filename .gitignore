@@ -29,11 +29,27 @@ share/python-wheels/
 venv/
 .venv/
 env/
+ENV/
+env.bak/
+venv.bak/
+
+# Environment Variables & Secrets (CRITICAL)
 .env
+.env.*
+!.env.example
+*.local
 
 # Local configuration files containing private API keys & credentials
 zernio_config.json
+*.local.json
 .config/
+credentials.json
+secrets.json
+
+# Logs & Runtime
+*.log
+logs/
+*.pid
 
 # IDE & Editor caches
 .idea/
@@ -41,3 +57,9 @@ zernio_config.json
 *.swp
 *.swo
 .DS_Store
+.directory
+
+# Testing & Coverage
+.pytest_cache/
+.coverage
+htmlcov/
