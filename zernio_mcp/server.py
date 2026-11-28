@@ -41,7 +41,7 @@ class StdioMCPServer:
             sys.stdout.write(line)
             sys.stdout.flush()
         except Exception as e:
-            logger.error(f"Failed to write to stdout: {e}", file=sys.stderr)
+            logger.error(f"Failed to write to stdout: {e}")
 
     def send_response(self, req_id: Any, result: Any):
         """Send standard JSON-RPC 2.0 success response."""
@@ -71,7 +71,7 @@ class StdioMCPServer:
         # 1. Notifications (no id)
         if req_id is None:
             if method in ("notifications/initialized", "initialized"):
-                logger.debug("Received client initialization notification.", file=sys.stderr)
+                logger.debug("Received client initialization notification.")
             return
 
         # 2. Protocol: initialize
@@ -122,13 +122,13 @@ class StdioMCPServer:
             return
 
         # 6. Fallback: Unknown method
-        logger.warning(f"Unknown RPC method requested: {method}", file=sys.stderr)
+        logger.warning(f"Unknown RPC method requested: {method}")
         self.send_error(req_id, -32601, f"Method '{method}' not found")
 
     def run(self):
         """Main stdio loop reading JSON-RPC requests from standard input."""
         self.running = True
-        logger.info(f"Starting {SERVER_NAME} v{SERVER_VERSION} (stdio mode)...", file=sys.stderr)
+        logger.info(f"Starting {SERVER_NAME} v{SERVER_VERSION} (stdio mode)...")
 
         while self.running:
             try:
@@ -144,7 +144,7 @@ class StdioMCPServer:
                 try:
                     message = json.loads(stripped)
                 except Exception as json_err:
-                    logger.error(f"Malformed JSON-RPC received: {json_err}", file=sys.stderr)
+                    logger.error(f"Malformed JSON-RPC received: {json_err}")
                     self.send_error(None, -32700, "Parse error: invalid JSON received")
                     continue
 
@@ -154,7 +154,7 @@ class StdioMCPServer:
             except (KeyboardInterrupt, SystemExit):
                 break
             except Exception as loop_err:
-                logger.exception(f"Unexpected error in server loop: {loop_err}", file=sys.stderr)
+                logger.exception(f"Unexpected error in server loop: {loop_err}")
 
         self.running = False
-        logger.info(f"{SERVER_NAME} stopped cleanly.", file=sys.stderr)
+        logger.info(f"{SERVER_NAME} stopped cleanly.")
