@@ -254,6 +254,20 @@ class ZernioClient:
                 item["thumbnail"] = thumbnail_url
             media_items.append(item)
 
+        # For YouTube, enforce exactly 1 video item as required by Zernio / YouTube API
+        if norm_platform == "youtube":
+            first_vid = next((m for m in media_items if m.get("type") == "video"), None)
+            if not first_vid and media_items:
+                first_vid = media_items[0]
+                first_vid["type"] = "video"
+            if not first_vid:
+                raise ZernioError(
+                    "Tidak ditemukan berkas video untuk postingan YouTube Shorts/Video. YouTube wajib menyertakan minimal 1 berkas video.",
+                    status_code=422,
+                    code="VALIDATION_ERROR",
+                )
+            media_items = [first_vid]
+
         # Build platform payload
         platform_payload = self._build_platform_payload(
             platform=norm_platform,
@@ -354,6 +368,8 @@ class ZernioClient:
             if extra_settings:
                 youtube_data.update(extra_settings)
 
+            # Zernio YouTube schema accepts both direct flat fields and nested youtubeData
+            specific_data.update(youtube_data)
             specific_data["youtubeData"] = youtube_data
 
         elif platform == "instagram":
