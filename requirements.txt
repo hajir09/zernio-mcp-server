@@ -1,0 +1,8 @@
+# =============================================================================
+# ZERNIO MCP SERVER — DEPENDENCIES
+# =============================================================================
+# Server ini dirancang murni menggunakan Python Standard Library (urllib.request,
+# json, ssl, logging, argparse).
+# ZERO MANDATORY DEPENDENCIES REQUIRED!
+# Langsung jalan di Python 3.8+ tanpa perlu pip install apapun di Termux & Desktop.
+# =============================================================================

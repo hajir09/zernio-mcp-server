@@ -1,0 +1,10 @@
+{
+  "api_key": "YOUR_ZERNIO_API_KEY",
+  "base_url": "https://api.zernio.com/v1",
+  "default_timezone": "Asia/Jakarta",
+  "accounts": {
+    "tiktok": "YOUR_TIKTOK_ACCOUNT_ID",
+    "youtube": "YOUR_YOUTUBE_ACCOUNT_ID",
+    "instagram": "YOUR_INSTAGRAM_ACCOUNT_ID"
+  }
+}
